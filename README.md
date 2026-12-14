@@ -451,9 +451,23 @@ novps databases pg-user delete <db_id> <entry_id> [--force]
 
 ### Registry
 
+Namespaces are referenced by name or ID; repositories by name (`api`, `team/api`). A digest can be
+given in full, as any unique prefix (the short form shown in tables), or by one of its tags.
+
 ```bash
-novps registry list               # List registry namespaces
+novps registry list                                    # List registry namespaces
+novps registry get <namespace>                         # Usage, pull host and repositories
+novps registry repos list <namespace>                  # Repositories: digests, pulls, last update
+novps registry digests list <namespace> <repository>   # Digests: tags, platform, size, push/pull time
+novps registry digests list <namespace> <repository> --untagged [--full]
+novps registry digests get <namespace> <repository> <digest|tag>       # Details + image config
+novps registry digests delete <namespace> <repository> <digest|tag>... [--force]
+novps registry digests delete <namespace> <repository> --untagged [--force]   # Prune untagged digests
 ```
+
+Deleting a digest also deletes every tag pointing at it; the confirmation lists them. `digests get`
+shows the image config without its environment variables (they may hold secrets baked into the image).
+Deleting needs the `registry.delete-digest` permission (owner, maintainer).
 
 ### GitHub
 
